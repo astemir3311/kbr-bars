@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>БАРС — туристический комплекс в КБР | Домики у Эльбруса</title>
+<style>
+:root{
+  --base:#1f2d3d; --base2:#31445a; --accent:#3a5a7c; --accent2:#2c4662;
+  --bg:#f2f4f6; --bg2:#e8ebee; --ink:#212832; --muted:#67707c;
+  --red:#b03a2e; --ok:#1e6f50; --line:#d5dae0;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif}
+img{display:block;max-width:100%}
+button{font:inherit;cursor:pointer;border:none}
+.container{max-width:1150px;margin:0 auto;padding:0 20px}
+section{padding:64px 0}
+.sec-title{font-size:clamp(26px,4vw,38px);color:var(--base);margin-bottom:8px}
+.sec-sub{color:var(--muted);margin-bottom:32px;max-width:640px}
+.badge{display:inline-block;background:var(--accent);color:#fff;padding:3px 12px;border-radius:3px;font-size:13px;font-weight:600;margin-bottom:14px}
+
+/* header */
+header{position:sticky;top:0;z-index:50;background:rgba(31,45,61,.97);backdrop-filter:blur(6px);border-bottom:1px solid #16202b}
+.nav{display:flex;align-items:center;gap:26px;padding:14px 20px;max-width:1150px;margin:0 auto}
+.nav .menu{display:flex;gap:26px;align-items:center}
+.logo{color:#fff;font-family:Georgia,serif;font-size:24px;font-weight:700;letter-spacing:2px;display:flex;align-items:baseline;gap:10px;text-decoration:none}
+.logo .tag{font-family:"Segoe UI",Arial,sans-serif;font-size:11px;font-weight:400;letter-spacing:1px;color:#b8c9da}
+.nav a{color:#d5dbe2;text-decoration:none;font-size:15px;transition:.2s}
+.nav a:hover{color:#9db4cc}
+.nav .spacer{flex:1}
+.nav .phone{color:#b8c9da;font-weight:600;white-space:nowrap}
+.burger{display:none;background:none;border:none;width:36px;padding:4px 0}
+.burger span{display:block;height:2px;background:#fff;margin:6px 0;border-radius:2px}
+
+/* hero */
+.hero{position:relative;min-height:88vh;display:flex;align-items:center;color:#fff;background:#1a2430;background-size:cover;background-position:center;text-align:left}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(16,24,33,.45),rgba(16,24,33,.82))}
+.hero-inner{position:relative;z-index:2;padding:70px 20px;max-width:1150px;margin:0 auto;width:100%}
+.hero h1{font-size:clamp(34px,6vw,64px);line-height:1.08;max-width:760px;text-shadow:0 2px 14px rgba(0,0,0,.4)}
+.hero p{font-size:clamp(15px,2vw,19px);max-width:620px;margin:18px 0 30px;color:#dde4eb}
+.btn{display:inline-block;background:var(--accent);color:#fff;padding:14px 30px;border-radius:6px;font-weight:700;font-size:16px;text-decoration:none;transition:.2s;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.btn:hover{background:var(--accent2);transform:translateY(-2px)}
+.btn.ghost{background:transparent;border:2px solid #fff;box-shadow:none;margin-left:10px}
+.btn.ghost:hover{background:rgba(255,255,255,.15)}
+.hero-stats{display:flex;gap:38px;margin-top:46px;flex-wrap:wrap}
+.hero-stats div b{font-size:26px;display:block;color:#c9d6e4}
+.hero-stats div span{font-size:14px;color:#b6bfc9}
+
+/* weather */
+.weather-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+.wcard{background:#fff;border-radius:8px;padding:22px;box-shadow:0 4px 16px rgba(31,45,61,.10);border-top:4px solid var(--accent)}
+.wcard h3{font-size:18px;margin-bottom:4px}
+.wcard .wplace{font-size:13px;color:var(--muted);margin-bottom:12px}
+.wcard .wmain{display:flex;align-items:center;gap:14px;min-height:44px}
+.wcard .wico{color:var(--accent);display:inline-flex}
+.wcard .wtemp{font-size:34px;font-weight:700;color:var(--base)}
+.wcard .wdesc{font-size:14px;color:var(--muted)}
+.wcard .wwind{font-size:13px;color:var(--muted);margin-top:8px}
+.wfoot{font-size:12px;color:var(--muted);margin-top:14px}
+
+/* cabins */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:24px}
+.card{background:#fff;border-radius:8px;overflow:hidden;box-shadow:0 4px 18px rgba(31,45,61,.10);display:flex;flex-direction:column;transition:.25s;border:1px solid var(--line)}
+.card:hover{transform:translateY(-5px);box-shadow:0 12px 28px rgba(31,45,61,.18)}
+.card img{width:100%;height:190px;object-fit:cover;background:#dde2e7}
+.card-body{padding:18px;display:flex;flex-direction:column;flex:1}
+.card h3{font-size:19px;color:var(--base);margin-bottom:6px}
+.card .desc{font-size:14px;color:var(--muted);flex:1}
+.card .meta{display:flex;justify-content:space-between;align-items:center;margin:14px 0;font-size:14px}
+.card .cap{color:var(--muted)}
+.card .price{font-size:19px;font-weight:700;color:var(--base)}
+.card .price small{font-size:12px;color:var(--muted);font-weight:400}
+.card .btn{width:100%;text-align:center;padding:12px}
+.card .occ-hint{font-size:12px;color:var(--red);margin-top:8px;min-height:16px}
+
+/* booking */
+.book-wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:30px;background:#fff;border-radius:10px;padding:30px;box-shadow:0 6px 24px rgba(31,45,61,.12);border:1px solid var(--line)}
+@media(max-width:860px){.book-wrap{grid-template-columns:1fr}}
+.cal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.cal-head h3{font-size:20px;color:var(--base);text-transform:capitalize}
+.cal-nav{background:var(--base);color:#fff;width:38px;height:38px;border-radius:6px;font-size:18px}
+.cal-nav:disabled{opacity:.3;cursor:default}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.cal-grid .dow{font-size:12px;color:var(--muted);text-align:center;padding:4px 0;font-weight:600}
+.day{aspect-ratio:1;border-radius:6px;background:#eef1f4;font-size:14px;position:relative;transition:.15s;border:1px solid var(--line)}
+.day:hover:not(:disabled){background:#dfe5ea}
+.day:disabled{color:#aeb5bd;background:#f5f6f7;cursor:default;border-color:#e4e7ea}
+.day.past{text-decoration:line-through;color:#c2c8cf}
+.day.occupied{background:repeating-linear-gradient(45deg,#efe0e0,#efe0e0 4px,#f7efef 4px,#f7efef 8px);color:#a15248;cursor:not-allowed}
+.day.in,.day.out{background:var(--base);color:#fff;font-weight:700;border-color:var(--base)}
+.day.range{background:#c9d6e2}
+.legend{display:flex;gap:16px;flex-wrap:wrap;margin-top:16px;font-size:13px;color:var(--muted)}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:3px;margin-right:6px;vertical-align:-2px}
+.sum-box{background:var(--bg);border-radius:8px;padding:22px;border:1px solid var(--line)}
+.sum-box h3{color:var(--base);font-size:20px;margin-bottom:14px}
+.sum-row{display:flex;justify-content:space-between;font-size:14px;padding:7px 0;border-bottom:1px dashed var(--line)}
+.sum-row.total{font-size:19px;font-weight:700;color:var(--base);border:none;padding-top:14px}
+.sum-row.total span:last-child{color:var(--accent2)}
+label{display:block;font-size:13px;font-weight:600;color:var(--base);margin:16px 0 6px}
+input{width:100%;padding:12px 14px;border:1.5px solid #c9d1d9;border-radius:6px;font:inherit;font-size:15px;background:#fff}
+input:focus{outline:none;border-color:var(--accent)}
+input.err{border-color:var(--red)}
+.field-err{color:var(--red);font-size:12px;margin-top:4px;min-height:15px}
+.submit-btn{width:100%;margin-top:20px;padding:15px;border-radius:6px;background:var(--base);color:#fff;font-size:16px;font-weight:700;transition:.2s;position:relative}
+.submit-btn:hover:not(:disabled){background:var(--base2)}
+.submit-btn:disabled{opacity:.55;cursor:default}
+.spinner{display:inline-block;width:18px;height:18px;border:3px solid rgba(255,255,255,.35);border-top-color:#fff;border-radius:50%;animation:spin .8s linear infinite;vertical-align:-4px;margin-right:8px}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* success */
+.success{display:none;text-align:center;padding:44px 20px}
+.success .check{width:72px;height:72px;border-radius:50%;background:var(--ok);color:#fff;font-size:40px;line-height:72px;margin:0 auto;font-family:Georgia,serif}
+.success h3{font-size:26px;color:var(--ok);margin:12px 0}
+.success p{color:var(--muted);max-width:440px;margin:0 auto 22px}
+
+/* services */
+.svc .card img{height:170px}
+.svc-price{font-weight:700;color:var(--accent2);margin:10px 0 14px;font-size:17px}
+.svc-price small{color:var(--muted);font-weight:400;font-size:12px}
+
+/* admin (база данных) */
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:18px;margin-bottom:28px}
+.stat-box{background:#fff;border:1px solid var(--line);border-radius:8px;padding:18px 20px;border-top:4px solid var(--base)}
+.stat-box b{display:block;font-size:26px;color:var(--base)}
+.stat-box span{font-size:13px;color:var(--muted)}
+.db-block{background:#fff;border:1px solid var(--line);border-radius:8px;padding:22px;margin-bottom:24px;box-shadow:0 4px 16px rgba(31,45,61,.08)}
+.db-block h3{color:var(--base);font-size:19px;margin-bottom:6px}
+.db-block .db-note{font-size:13px;color:var(--muted);margin-bottom:14px}
+.tbl-wrap{overflow-x:auto}
+.db-table{width:100%;border-collapse:collapse;font-size:13.5px;min-width:640px}
+.db-table th{background:var(--bg2);color:var(--base);text-align:left;padding:9px 10px;font-size:12.5px;text-transform:uppercase;letter-spacing:.4px;border-bottom:2px solid var(--line);white-space:nowrap}
+.db-table td{padding:9px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+.db-table tr:hover td{background:#f7f9fa}
+.db-table .empty{color:var(--muted);text-align:center;padding:18px}
+.del-btn{background:none;border:1px solid var(--line);border-radius:4px;color:var(--red);font-size:12px;padding:4px 10px}
+.del-btn:hover{border-color:var(--red);background:#faf1f0}
+.db-actions{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.db-btn{background:var(--base);color:#fff;border-radius:6px;padding:10px 18px;font-size:14px;font-weight:600}
+.db-btn:hover{background:var(--base2)}
+.db-btn.alt{background:#fff;color:var(--base);border:1.5px solid var(--base)}
+.db-btn.alt:hover{background:var(--bg)}
+#importInput{display:none}
+
+/* modal */
+.modal-back{position:fixed;inset:0;background:rgba(16,24,33,.6);display:none;align-items:center;justify-content:center;z-index:100;padding:20px}
+.modal-back.open{display:flex}
+.modal{background:#fff;border-radius:10px;padding:28px;max-width:420px;width:100%;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.modal h3{color:var(--base);margin-bottom:4px}
+.modal .msub{font-size:14px;color:var(--muted);margin-bottom:8px}
+.modal-close{float:right;background:none;font-size:22px;color:var(--muted);line-height:1}
+
+/* toasts */
+#toasts{position:fixed;top:80px;right:20px;z-index:200;display:flex;flex-direction:column;gap:10px}
+.toast{background:var(--base);color:#fff;padding:14px 20px;border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.3);font-size:14px;max-width:340px;animation:tin .3s ease}
+.toast.error{background:var(--red)}
+.toast.ok{background:var(--ok)}
+@keyframes tin{from{opacity:0;transform:translateX(30px)}to{opacity:1;transform:none}}
+.toast.out{opacity:0;transition:.4s}
+
+/* footer */
+footer{background:var(--base);color:#b9c3cd;padding:46px 0 26px;margin-top:20px}
+.foot-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:30px}
+footer h4{color:#fff;margin-bottom:12px;font-size:17px}
+footer p,footer a{color:#b9c3cd;font-size:14px;text-decoration:none}
+footer a:hover{color:#9db4cc}
+.copyright{text-align:center;margin-top:36px;font-size:12px;color:#7f8ea0;border-top:1px solid #33455a;padding-top:18px}
+.reset-link{background:none;color:#7f8ea0;font-size:12px;text-decoration:underline;margin-top:10px}
+
+@media(max-width:720px){
+  .nav{flex-wrap:wrap;gap:12px}
+  .nav .menu{display:none;width:100%;flex-direction:column;padding-bottom:10px;align-items:flex-start}
+  .nav .menu.open{display:flex}
+  .burger{display:block;margin-left:auto}
+  .nav .phone{display:none}
+  section{padding:44px 0}
+  .btn.ghost{margin-left:0;margin-top:10px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a class="logo" href="#top">БАРС <span class="tag">КБР · ПРИЭЛЬБРУСЬЕ</span></a>
+    <button class="burger" onclick="document.getElementById('menu').classList.toggle('open')" aria-label="Меню"><span></span><span></span><span></span></button>
+    <div class="spacer"></div>
+    <div class="menu" id="menu">
+      <a href="#cabins">Домики</a>
+      <a href="#booking">Бронирование</a>
+      <a href="#services">Услуги</a>
+      <a href="#weather">Погода в горах</a>
+      <a href="#db">База данных</a>
+      <a href="#contacts">Контакты</a>
+      <span class="phone">+7 (86638) 7-15-15</span>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<div class="hero" id="top" style="background-image:url('https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/Mount_Elbrus_%28cropped%29.jpg/1280px-Mount_Elbrus_%28cropped%29.jpg')">
+  <div class="hero-inner">
+    <span class="badge">Туристический комплекс · Терскол, Кабардино-Балкария</span>
+    <h1>Домики в сердце Приэльбрусья</h1>
+    <p>Живём под Эльбрусом: Синие озёра, Чегемские водопады, долина Джилы-Су — всё в часе езды. Выбирайте домик и даты онлайн, заселение без звонков и очередей.</p>
+    <a class="btn" href="#cabins">Выбрать домик</a>
+    <a class="btn ghost" href="#weather">Погода на Эльбрусе</a>
+    <div class="hero-stats">
+      <div><b>4</b><span>домика на территории</span></div>
+      <div><b>5642 м</b><span>высота Эльбруса рядом</span></div>
+      <div><b>от 3 500 ₽</b><span>за ночь за весь домик</span></div>
+      <div><b>24/7</b><span>онлайн-бронирование</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- WEATHER -->
+<section id="weather" style="background:var(--bg2)">
+  <div class="container">
+    <span class="badge">Изюминка комплекса — «Пульс гор»</span>
+    <h2 class="sec-title">Погода в горах прямо сейчас</h2>
+    <p class="sec-sub">Перед бронированием посмотрите, что творится на Эльбрусе, в Нальчике и на Чегемских водопадах — данные обновляются в реальном времени.</p>
+    <div class="weather-grid" id="weatherGrid">
+      <div class="wcard"><h3>Терскол · Эльбрус</h3><div class="wplace">2100 м, старт подъёмника Азау</div><div class="wmain"><span class="wico" id="w0ico">…</span><span class="wtemp" id="w0t">—</span></div><div class="wdesc" id="w0d">Загружаем…</div><div class="wwind" id="w0w"></div></div>
+      <div class="wcard"><h3>Нальчик</h3><div class="wplace">512 м, столица КБР</div><div class="wmain"><span class="wico" id="w1ico">…</span><span class="wtemp" id="w1t">—</span></div><div class="wdesc" id="w1d">Загружаем…</div><div class="wwind" id="w1w"></div></div>
+      <div class="wcard"><h3>Чегемские водопады</h3><div class="wplace">1000 м, Чегемское ущелье</div><div class="wmain"><span class="wico" id="w2ico">…</span><span class="wtemp" id="w2t">—</span></div><div class="wdesc" id="w2d">Загружаем…</div><div class="wwind" id="w2w"></div></div>
+    </div>
+    <p class="wfoot">Источник: Open-Meteo.com · Показывает фактическую погоду в момент открытия страницы</p>
+  </div>
+</section>
+
+<!-- CABINS -->
+<section id="cabins">
+  <div class="container">
+    <span class="badge">Проживание</span>
+    <h2 class="sec-title">Наши домики</h2>
+    <p class="sec-sub">В стоимость входит: постельное бельё, полотенца, пользование мангалом и парковкой, чай/кофе, советы по маршрутам от хозяев.</p>
+    <div class="grid" id="cabinsGrid"></div>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section id="booking" style="background:var(--bg2)">
+  <div class="container">
+    <span class="badge">Онлайн-бронирование</span>
+    <h2 class="sec-title">Забронировать домик</h2>
+    <p class="sec-sub">Заезд — с 14:00, выезд — до 12:00. Ночь заезда входит в проживание, день выезда — нет. Занятые другими гостями даты закрашены в календаре.</p>
+    <div class="book-wrap" id="bookWrap">
+      <div>
+        <div class="cal-head">
+          <h3 id="calTitle"></h3>
+          <div>
+            <button class="cal-nav" id="calPrev" onclick="shiftMonth(-1)">‹</button>
+            <button class="cal-nav" id="calNext" onclick="shiftMonth(1)">›</button>
+          </div>
+        </div>
+        <div class="cal-grid" id="calGrid"></div>
+        <div class="legend">
+          <span><i style="background:#eef1f4;border:1px solid #d5dae0"></i>свободно</span>
+          <span><i style="background:#efe0e0"></i>занято</span>
+          <span><i style="background:#1f2d3d"></i>ваши даты</span>
+          <span><i style="background:#c9d6e2"></i>выбранный диапазон</span>
+        </div>
+        <div class="sum-box" style="margin-top:22px">
+          <h3 id="sumCabinName">Домик</h3>
+          <div class="sum-row"><span>Заезд</span><span id="sumIn">—</span></div>
+          <div class="sum-row"><span>Выезд</span><span id="sumOut">—</span></div>
+          <div class="sum-row"><span>Ночей</span><span id="sumNights">—</span></div>
+          <div class="sum-row"><span>Цена за ночь</span><span id="sumPrice">—</span></div>
+          <div class="sum-row total"><span>Итого</span><span id="sumTotal">—</span></div>
+        </div>
+      </div>
+      <div>
+        <label for="guestName">Имя *</label>
+        <input id="guestName" type="text" placeholder="Например: Иван Иванов" autocomplete="name">
+        <div class="field-err" id="nameErr"></div>
+        <label for="guestPhone">Контактный телефон *</label>
+        <input id="guestPhone" type="tel" placeholder="+7 (___) ___-__-__" autocomplete="tel">
+        <div class="field-err" id="phoneErr"></div>
+        <button class="submit-btn" id="submitBtn" onclick="submitBooking()" disabled>Забронировать</button>
+        <div class="field-err" style="margin-top:10px" id="dateErr"></div>
+        <p style="font-size:12px;color:var(--muted);margin-top:14px">Нажимая кнопку, вы соглашаетесь с правилами проживания. Оплата — на месте наличными или картой. Бронь сохраняется в базе данных и не сгорает при обновлении страницы.</p>
+      </div>
+    </div>
+    <div class="book-wrap success" id="successBox">
+      <div class="check">✓</div>
+      <h3 id="successTitle">Бронь подтверждена!</h3>
+      <p id="successText"></p>
+      <button class="btn" onclick="resetForm()">Забронировать ещё</button>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="container">
+    <span class="badge">Чем заняться</span>
+    <h2 class="sec-title">Туристические услуги</h2>
+    <p class="sec-sub">Запишитесь онлайн — перезвоним в течение часа и подтвердим время. Группы до 8 человек, гиды — местные жители Терскола и Верхнего Баксана.</p>
+    <div class="grid svc" id="svcGrid"></div>
+  </div>
+</section>
+
+<!-- DATABASE ADMIN -->
+<section id="db" style="background:var(--bg2)">
+  <div class="container">
+    <span class="badge">База данных</span>
+    <h2 class="sec-title">Панель управления базой данных</h2>
+    <p class="sec-sub">Все брони и заявки хранятся в базе данных браузера (localStorage) и переживают обновление страницы. Здесь можно просмотреть записи, удалить лишние, сделать резервную копию или восстановить базу из файла.</p>
+    <div class="stats-grid">
+      <div class="stat-box"><b id="statCabins">0</b><span>домиков в базе</span></div>
+      <div class="stat-box"><b id="statBookings">0</b><span>броней сохранено</span></div>
+      <div class="stat-box"><b id="statRequests">0</b><span>заявок на услуги</span></div>
+      <div class="stat-box"><b id="statRevenue">—</b><span>сумма по броням</span></div>
+    </div>
+    <div class="db-block">
+      <h3>Таблица «bookings» — брони</h3>
+      <p class="db-note">Поля: id, cabin_id, guest_name, guest_phone, check_in_date, check_out_date, total_price, created_at</p>
+      <div class="tbl-wrap">
+        <table class="db-table" id="bookingsTable"></table>
+      </div>
+    </div>
+    <div class="db-block">
+      <h3>Таблица «service_requests» — заявки на услуги</h3>
+      <p class="db-note">Поля: id, service_id, name, phone, created_at</p>
+      <div class="tbl-wrap">
+        <table class="db-table" id="requestsTable"></table>
+      </div>
+    </div>
+    <div class="db-block">
+      <h3>Резервное копирование</h3>
+      <p class="db-note">Экспорт сохраняет всю базу в файл. Импорт заменяет текущее содержимое базы данными из файла.</p>
+      <div class="db-actions">
+        <button class="db-btn" onclick="exportJSON()">Экспорт базы (JSON)</button>
+        <button class="db-btn" onclick="exportCSV()">Экспорт броней (CSV)</button>
+        <button class="db-btn alt" onclick="document.getElementById('importInput').click()">Импорт базы (JSON)</button>
+        <input type="file" id="importInput" accept=".json,application/json" onchange="importJSON(this)">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer id="contacts">
+  <div class="container foot-grid">
+    <div>
+      <h4>БАРС</h4>
+      <p>Туристический комплекс в посёлке Терскол, Эльбрусский район, Кабардино-Балкарская Республика, СКФО.</p>
+    </div>
+    <div>
+      <h4>Контакты</h4>
+      <p>Тел. +7 (86638) 7-15-15<br>E-mail: booking@bars-kbr.ru<br>WhatsApp / Telegram: +7 (928) 715-15-15</p>
+    </div>
+    <div>
+      <h4>Как добраться</h4>
+      <p>Минводы → Нальчик (трасса Р217) → Баксан → Терскол, ~4 часа от аэропорта. Трансфер по запросу.</p>
+    </div>
+    <div>
+      <h4>Рядом с нами</h4>
+      <p>Эльбрус 5642 м — 7 км<br>Синие озёра Черека — 12 км<br>Чегемские водопады — 35 км<br>Джилы-Су — 20 км</p>
+      <button class="reset-link" onclick="resetDemo()">Сбросить демо-данные бронирований</button>
+    </div>
+  </div>
+  <div class="container copyright">© 2026 ТК «БАРС», Терскол · Фотографии: Wikimedia Commons (CC) · Сделано в горах КБР</div>
+</footer>
+
+<!-- MODAL -->
+<div class="modal-back" id="modalBack" onclick="if(event.target===this)closeModal()">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()" aria-label="Закрыть">×</button>
+    <h3 id="modalTitle">Записаться</h3>
+    <p class="msub" id="modalSub"></p>
+    <label>Имя *</label>
+    <input id="mName" type="text" placeholder="Ваше имя">
+    <div class="field-err" id="mNameErr"></div>
+    <label>Телефон *</label>
+    <input id="mPhone" type="tel" placeholder="+7 (___) ___-__-__">
+    <div class="field-err" id="mPhoneErr"></div>
+    <button class="submit-btn" id="mBtn" onclick="submitService()">Отправить заявку</button>
+  </div>
+</div>
+
+<div id="toasts"></div>
+
+<script>
+/* ================= ДАННЫЕ (модель БД) ================= */
+const DB_KEY = 'bars_kbr_db_v2';
+const FALLBACK_IMG = 'https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/Mount_Elbrus_%28cropped%29.jpg/1280px-Mount_Elbrus_%28cropped%29.jpg';
+
+const seedCabins = [
+  {id:1, name:'Домик у Синего озера', description:'Уютный домик из кедра в 15 минутах от Синих озёр Черека. Терраса с видом на горы, печь-камин, полностью оборудованная кухня.', capacity:4, price_per_night:5000, image_url:'https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Blue_Lakes%2C_Kabardino-Balkaria%2C_Russia.jpg/1280px-Blue_Lakes%2C_Kabardino-Balkaria%2C_Russia.jpg'},
+  {id:2, name:'Сосновая хижина в Ауштау', description:'Тихое место в сосновом лесу на склоне Ауштау. Для тех, кто хочет тишины и звёздного неба. Мангал и беседка во дворе.', capacity:3, price_per_night:3500, image_url:'https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/Blockhaus_im_russischen_Altai-Gebirge.jpg/1280px-Blockhaus_im_russischen_Altai-Gebirge.jpg'},
+  {id:3, name:'Шале «Панорама Эльбруса»', description:'Большой шале в Терсколе с панорамными окнами на Эльбрус. Джакузи на террасе, два санузла, идеально для семьи или компании.', capacity:6, price_per_night:7500, image_url:'https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/Mt._Elbrus_in_Russia.jpg/1280px-Mt._Elbrus_in_Russia.jpg'},
+  {id:4, name:'Гостевой дом «Старый Чегем»', description:'Атмосферный дом у Чегемского ущелья. Слышно водопады, пахнет хычинами. Рядом смотровые площадки и этно-рынок.', capacity:5, price_per_night:4500, image_url:'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Chegem_Waterfalls_%28October_2023%29_-_10.jpg/800px-Chegem_Waterfalls_%28October_2023%29_-_10.jpg'}
+];
+
+const seedServices = [
+  {id:1, name:'Джип-тур к Чегемским водопадам', description:'Экстремальный маршрут по Чегемскому ущелью на внедорожниках: смотровые площадки над пропастью, чай у водопада, фото-стопы.', price:2500, price_note:'за человека · 4 часа', image_url:'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Jeeping_gornie_reki.JPG/1280px-Jeeping_gornie_reki.JPG'},
+  {id:2, name:'Конная прогулка по Джилы-Су', description:'Неспешный двухчасовой маршрут по долине Джилы-Су к водопадам Нарзан и Султан. Лошади спокойные, подойдут новичкам.', price:1800, price_note:'за человека · 2 часа', image_url:'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Horse_riding_in_the_Altay_Mountains.jpg/1280px-Horse_riding_in_the_Altay_Mountains.jpg'},
+  {id:3, name:'Тропа на Приют 11 (4100 м)', description:'Акклиматизационная прогулка по канатной дороге до станции «Мир» и далее к Приюту 11. Самый близкий способ прикоснуться к леднику.', price:4500, price_note:'за человека · целый день · включён подъёмник', image_url:'https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/%D0%9F%D1%80%D0%B8%D1%82%D1%83%D0%BB%D0%BE%D0%BA_11.jpg/1280px-%D0%9F%D1%80%D0%B8%D1%82%D1%83%D0%BB%D0%BE%D0%BA_11.jpg'},
+  {id:4, name:'Кулинарный вечер: хычины и нарзан', description:'Мастер-класс от балкарской хозяйки: лепим хычины с сыром и зеленью, дегустируем нарзан из источника. Ужинаем всей компанией.', price:1200, price_note:'за человека · 3 часа', image_url:'https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/Blockhaus_im_russischen_Altai-Gebirge.jpg/1280px-Blockhaus_im_russischen_Altai-Gebirge.jpg'}
+];
+
+function loadDB(){
+  try{
+    const raw = localStorage.getItem(DB_KEY);
+    if(raw){ return JSON.parse(raw); }
+  }catch(e){}
+  // Сидирование: демо-бронь (пользователь А) для сценария овербукинга
+  const db = {
+    cabins: seedCabins,
+    services: seedServices,
+    bookings: [
+      {id:1, cabin_id:1, guest_name:'Иван Иванов', guest_phone:'+7 (928) 700-12-34', check_in_date:'2026-12-20', check_out_date:'2026-12-23', total_price:15000, created_at:new Date().toISOString()}
+    ],
+    service_requests: []
+  };
+  saveDB(db);
+  return db;
+}
+function saveDB(db){ localStorage.setItem(DB_KEY, JSON.stringify(db)); }
+let db = loadDB();
+
+/* ================= УТИЛИТЫ ================= */
+const DAY = 86400000;
+const fmtRub = n => n.toLocaleString('ru-RU') + ' ₽';
+const fmtDate = iso => new Date(iso+'T00:00:00').toLocaleDateString('ru-RU',{day:'numeric',month:'long',year:'numeric'});
+function toast(msg, type){
+  const t = document.createElement('div');
+  t.className = 'toast ' + (type||'');
+  t.textContent = msg;
+  document.getElementById('toasts').appendChild(t);
+  setTimeout(()=>{ t.classList.add('out'); setTimeout(()=>t.remove(), 400); }, 4200);
+}
+function esc(s){ return String(s).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+/* ================= ПОГОДА (изюминка: «Пульс гор») ================= */
+const WPOINTS = [
+  {lat:43.263, lon:42.517},
+  {lat:43.4855, lon:43.6071},
+  {lat:43.591, lon:43.587}
+];
+const svgIcon = inner => '<svg viewBox="0 0 24 24" width="38" height="38" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+inner+'</svg>';
+const WICONS = {
+  clear:   svgIcon('<circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M19.1 4.9l-1.8 1.8M6.7 17.3l-1.8 1.8"/>'),
+  partly:  svgIcon('<circle cx="8" cy="8" r="3.2"/><path d="M8 2.2v1.6M2.2 8h1.6M4 4l1.2 1.2M12 4l-1.2 1.2M4 12l1.2-1.2"/><path d="M10.5 19h8a3.5 3.5 0 0 0 .5-6.96A5 5 0 0 0 9.2 11 3.8 3.8 0 0 0 10.5 19z"/>'),
+  cloudy:  svgIcon('<path d="M6 18h11a4 4 0 0 0 .5-7.97A5.5 5.5 0 0 0 6.7 9.5 4.3 4.3 0 0 0 6 18z"/>'),
+  fog:     svgIcon('<path d="M4 9h16M4 13h16M6 17h12"/>'),
+  drizzle: svgIcon('<path d="M6 13h11a4 4 0 0 0 .5-7.97A5.5 5.5 0 0 0 6.7 4.5 4.3 4.3 0 0 0 6 13z"/><path d="M8 16.5l-1 2M12 16.5l-1 2M16 16.5l-1 2"/>'),
+  rain:    svgIcon('<path d="M6 13h11a4 4 0 0 0 .5-7.97A5.5 5.5 0 0 0 6.7 4.5 4.3 4.3 0 0 0 6 13z"/><path d="M8 16l-1.5 4M12 16l-1.5 4M16 16l-1.5 4"/>'),
+  snow:    svgIcon('<path d="M6 13h11a4 4 0 0 0 .5-7.97A5.5 5.5 0 0 0 6.7 4.5 4.3 4.3 0 0 0 6 13z"/><path d="M8 16.5v.01M12 18.5v.01M16 16.5v.01M10 20.5v.01M14 20.5v.01"/>'),
+  thunder: svgIcon('<path d="M6 12h11a4 4 0 0 0 .5-7.97A5.5 5.5 0 0 0 6.7 3.5 4.3 4.3 0 0 0 6 12z"/><path d="M13 13l-3 4h3l-2 5"/>'),
+  nodata:  svgIcon('<circle cx="12" cy="12" r="9"/><path d="M5.8 5.8l12.4 12.4"/>')
+};
+const WMAP = [[0,'clear','Ясно'],[1,'partly','Преимущественно ясно'],[2,'partly','Переменная облачность'],[3,'cloudy','Пасмурно'],[45,'fog','Туман'],[48,'fog','Иней'],[51,'drizzle','Лёгкая морось'],[53,'drizzle','Морось'],[55,'drizzle','Сильная морось'],[61,'rain','Небольшой дождь'],[63,'rain','Дождь'],[65,'rain','Сильный дождь'],[71,'snow','Небольшой снег'],[73,'snow','Снег'],[75,'snow','Сильный снег'],[77,'snow','Снежная крупа'],[80,'rain','Ливни'],[81,'rain','Дожди'],[82,'rain','Сильные ливни'],[85,'snow','Снежные ливни'],[86,'snow','Сильные снегопады'],[95,'thunder','Гроза'],[96,'thunder','Гроза с градом'],[99,'thunder','Сильная гроза']];
+function wInfo(code){ for(const [c,k,t] of WMAP){ if(code===c) return [WICONS[k], t]; } return [WICONS.cloudy,'—']; }
+async function loadWeather(){
+  for(let i=0;i<WPOINTS.length;i++){
+    const p = WPOINTS[i];
+    try{
+      const url = `https://api.open-meteo.com/v1/forecast?latitude=${p.lat}&longitude=${p.lon}&current=temperature_2m,weather_code,wind_speed_10m&wind_speed_unit=kmh&timezone=Europe%2FMoscow`;
+      const r = await fetch(url);
+      const j = await r.json();
+      const cur = j.current;
+      const [ico, desc] = wInfo(cur.weather_code);
+      document.getElementById('w'+i+'ico').innerHTML = ico;
+      document.getElementById('w'+i+'t').textContent = Math.round(cur.temperature_2m) + '°';
+      document.getElementById('w'+i+'d').textContent = desc;
+      document.getElementById('w'+i+'w').textContent = 'Ветер ' + Math.round(cur.wind_speed_10m) + ' км/ч · обновлено ' + cur.time.slice(11,16);
+    }catch(e){
+      document.getElementById('w'+i+'d').textContent = 'Нет связи — данные недоступны офлайн';
+      document.getElementById('w'+i+'ico').innerHTML = WICONS.nodata;
+    }
+  }
+}
+
+/* ================= КАТАЛОГ ДОМИКОВ ================= */
+let selectedCabinId = 1;
+function cabinName(id){ const c = db.cabins.find(x=>x.id===id); return c ? c.name : '—'; }
+function renderCabins(){
+  const grid = document.getElementById('cabinsGrid');
+  grid.innerHTML = db.cabins.map(c=>{
+    const hasOcc = db.bookings.some(b=>b.cabin_id===c.id);
+    return `<div class="card">
+      <img src="${c.image_url}" alt="${esc(c.name)}" loading="lazy" onerror="this.onerror=null;this.src='${FALLBACK_IMG}'">
+      <div class="card-body">
+        <h3>${esc(c.name)}</h3>
+        <p class="desc">${esc(c.description)}</p>
+        <div class="meta"><span class="cap">вместимость: до ${c.capacity} гостей</span><span class="price">${fmtRub(c.price_per_night)}<small> / ночь</small></span></div>
+        <a class="btn" href="#booking" onclick="selectCabin(${c.id})">Выбрать даты</a>
+        <div class="occ-hint">${hasOcc ? 'Есть занятые даты — смотрите календарь' : ''}</div>
+      </div>
+    </div>`;
+  }).join('');
+}
+function selectCabin(id){
+  selectedCabinId = id;
+  selectedIn = null; selectedOut = null;
+  renderCalendar(); updateSummary();
+}
+
+/* ================= КАЛЕНДАРЬ ================= */
+let viewDate = new Date(); viewDate.setDate(1);
+let selectedIn = null, selectedOut = null; // Date объекты
+const today = new Date(); today.setHours(0,0,0,0);
+
+function bookingsFor(cabinId){
+  return db.bookings.filter(b=>b.cabin_id===cabinId);
+}
+function isOccupied(dateObj, cabinId){
+  const t = dateObj.getTime();
+  return bookingsFor(cabinId).some(b=>{
+    const bi = new Date(b.check_in_date+'T00:00:00').getTime();
+    const bo = new Date(b.check_out_date+'T00:00:00').getTime();
+    return bi <= t && t < bo; // ночь заезда занята, день выезда свободен
+  });
+}
+function shiftMonth(d){
+  const nd = new Date(viewDate.getFullYear(), viewDate.getMonth()+d, 1);
+  const min = new Date(today.getFullYear(), today.getMonth(), 1);
+  const max = new Date(today.getFullYear(), today.getMonth()+6, 1);
+  if(nd < min || nd >= max) return;
+  viewDate = nd;
+  renderCalendar();
+}
+function renderCalendar(){
+  const cabin = db.cabins.find(c=>c.id===selectedCabinId);
+  document.getElementById('calTitle').textContent =
+    viewDate.toLocaleDateString('ru-RU',{month:'long',year:'numeric'});
+  document.getElementById('calPrev').disabled =
+    new Date(viewDate.getFullYear(), viewDate.getMonth(),1) <= new Date(today.getFullYear(), today.getMonth(),1);
+  const grid = document.getElementById('calGrid');
+  let html = ['Пн','Вт','Ср','Чт','Пт','Сб','Вс'].map(d=>`<div class="dow">${d}</div>`).join('');
+  const y = viewDate.getFullYear(), m = viewDate.getMonth();
+  let first = new Date(y,m,1).getDay(); if(first===0) first=7; // пн=1
+  for(let i=1;i<first;i++) html += '<div></div>';
+  const dim = new Date(y,m+1,0).getDate();
+  for(let d=1; d<=dim; d++){
+    const dt = new Date(y,m,d);
+    const t = dt.getTime();
+    const past = t < today.getTime();
+    const occ = isOccupied(dt, selectedCabinId);
+    let cls = 'day';
+    if(past) cls += ' past';
+    if(occ) cls += ' occupied';
+    if(selectedIn && t === selectedIn.getTime()) cls += ' in';
+    if(selectedOut && t === selectedOut.getTime()) cls += ' out';
+    if(selectedIn && selectedOut && t > selectedIn.getTime() && t < selectedOut.getTime()) cls += ' range';
+    const disabled = past || occ ? 'disabled' : '';
+    html += `<button class="${cls}" ${disabled} onclick="pickDate(${y},${m},${d})">${d}</button>`;
+  }
+  grid.innerHTML = html;
+  document.getElementById('sumCabinName').textContent = cabin.name;
+  updateSummary();
+}
+function pickDate(y,m,d){
+  const dt = new Date(y,m,d);
+  document.getElementById('dateErr').textContent = '';
+  if(!selectedIn || (selectedIn && selectedOut) || dt.getTime() <= selectedIn.getTime()){
+    selectedIn = dt; selectedOut = null;
+  }else{
+    // проверяем, что все ночи диапазона свободны
+    for(let t = selectedIn.getTime(); t < dt.getTime(); t += DAY){
+      if(isOccupied(new Date(t), selectedCabinId)){
+        document.getElementById('dateErr').textContent = 'В выбранном диапазоне есть занятые даты';
+        selectedIn = dt; selectedOut = null;
+        renderCalendar();
+        return;
+      }
+    }
+    selectedOut = dt;
+  }
+  renderCalendar();
+}
+function nights(){ return (selectedIn && selectedOut) ? Math.round((selectedOut - selectedIn)/DAY) : 0; }
+function updateSummary(){
+  const cabin = db.cabins.find(c=>c.id===selectedCabinId);
+  document.getElementById('sumIn').textContent = selectedIn ? fmtDate(iso(selectedIn)) : '—';
+  document.getElementById('sumOut').textContent = selectedOut ? fmtDate(iso(selectedOut)) : '—';
+  const n = nights();
+  document.getElementById('sumNights').textContent = n ? n + (plural(n)) : '—';
+  document.getElementById('sumPrice').textContent = fmtRub(cabin.price_per_night);
+  document.getElementById('sumTotal').textContent = n ? fmtRub(n*cabin.price_per_night) : '—';
+  const nameOk = validateName(false), phoneOk = validatePhone(false);
+  document.getElementById('submitBtn').disabled = !(n>0 && nameOk && phoneOk);
+}
+function iso(d){ return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
+function plural(n){ const a=n%10,b=n%100; if(a===1&&b!==11)return ' ночь'; if(a>=2&&a<=4&&(b<10||b>=20))return ' ночи'; return ' ночей'; }
+
+/* ================= ВАЛИДАЦИЯ ================= */
+const NAME_RE = /^[А-Яа-яЁёA-Za-z\s-]{2,60}$/;
+function validateName(showMsg=true){
+  const v = document.getElementById('guestName').value.trim();
+  const ok = NAME_RE.test(v);
+  if(showMsg || !ok){
+    document.getElementById('nameErr').textContent = ok ? '' : (v ? 'Имя: только буквы, минимум 2 символа' : 'Введите имя');
+  }
+  document.getElementById('guestName').classList.toggle('err', !ok);
+  return ok;
+}
+function validatePhone(showMsg=true){
+  const digits = document.getElementById('guestPhone').value.replace(/\D/g,'');
+  const ok = digits.length === 11 && digits[0] === '7';
+  if(showMsg || !ok){
+    document.getElementById('phoneErr').textContent = ok ? '' : 'Формат: +7 (XXX) XXX-XX-XX';
+  }
+  document.getElementById('guestPhone').classList.toggle('err', !ok);
+  return ok;
+}
+document.getElementById('guestName').addEventListener('input', ()=>{ validateName(false); updateSummary(); });
+document.getElementById('guestPhone').addEventListener('input', e=>{ e.target.value = phoneMask(e.target.value); validatePhone(false); updateSummary(); });
+function phoneMask(v){
+  let d = v.replace(/\D/g,'');
+  if(d.startsWith('8')) d = '7' + d.slice(1);
+  if(d && !d.startsWith('7')) d = '7' + d;
+  d = d.slice(0,11);
+  let r = '+7';
+  if(d.length>1) r += ' (' + d.slice(1,4);
+  if(d.length>=4) r += ') ' + d.slice(4,7);
+  if(d.length>=7) r += '-' + d.slice(7,9);
+  if(d.length>=9) r += '-' + d.slice(9,11);
+  return d ? r : '';
+}
+
+/* ================= ОТПРАВКА БРОНИ (anti-overbooking по ТЗ) ================= */
+function submitBooking(){
+  if(!selectedIn || !selectedOut){ toast('Сначала выберите даты заезда и выезда','error'); return; }
+  if(!validateName(true)) { toast('Проверьте имя','error'); return; }
+  if(!validatePhone(true)) { toast('Неверный формат телефона','error'); return; }
+
+  const btn = document.getElementById('submitBtn');
+  btn.disabled = true;
+  btn.innerHTML = '<span class="spinner"></span>Проверяем даты…';
+
+  setTimeout(()=>{
+    // Псевдокод из ТЗ: существует ли бронь, где check_in < новый выезд И check_out > новый заезд
+    const ci = iso(selectedIn), co = iso(selectedOut);
+    const conflict = db.bookings.some(b => b.cabin_id === selectedCabinId
+      && b.check_in_date < co
+      && b.check_out_date > ci);
+    const cabin = db.cabins.find(c=>c.id===selectedCabinId);
+    if(conflict){
+      btn.disabled = false;
+      btn.textContent = 'Забронировать';
+      toast('К сожалению, выбранные даты для этого домика уже заняты. Пожалуйста, выберите другие даты','error');
+      selectedIn = null; selectedOut = null;
+      renderCalendar();
+      return;
+    }
+    const n = nights();
+    db.bookings.push({
+      id: Date.now(),
+      cabin_id: selectedCabinId,
+      guest_name: document.getElementById('guestName').value.trim(),
+      guest_phone: document.getElementById('guestPhone').value,
+      check_in_date: ci,
+      check_out_date: co,
+      total_price: n * cabin.price_per_night,
+      created_at: new Date().toISOString()
+    });
+    saveDB(db);
+    btn.disabled = false;
+    btn.textContent = 'Забронировать';
+    document.getElementById('bookWrap').style.display = 'none';
+    const sb = document.getElementById('successBox');
+    sb.style.display = 'block';
+    document.getElementById('successTitle').textContent = 'Бронь подтверждена!';
+    document.getElementById('successText').innerHTML =
+      `Ждём вас <b>${fmtDate(ci)}</b> в домике «${esc(cabin.name)}».<br>` +
+      `${n} ${plural(n)} · итого <b>${fmtRub(n*cabin.price_per_night)}</b>.<br>` +
+      `Подтверждение отправлено по SMS на ${esc(document.getElementById('guestPhone').value)}.`;
+    sb.scrollIntoView({behavior:'smooth', block:'center'});
+    toast('Бронирование успешно сохранено в базе данных','ok');
+    renderCabins();
+    renderAdmin();
+  }, 800);
+}
+function resetForm(){
+  document.getElementById('successBox').style.display = 'none';
+  document.getElementById('bookWrap').style.display = 'grid';
+  document.getElementById('guestName').value = '';
+  document.getElementById('guestPhone').value = '';
+  selectedIn = null; selectedOut = null;
+  renderCalendar();
+}
+function resetDemo(){
+  if(confirm('Сбросить все бронирования и вернуть демо-данные?')){
+    localStorage.removeItem(DB_KEY);
+    location.reload();
+  }
+}
+
+/* ================= УСЛУГИ ================= */
+let modalServiceId = null;
+function renderServices(){
+  document.getElementById('svcGrid').innerHTML = db.services.map(s=>`
+    <div class="card">
+      <img src="${s.image_url}" alt="${esc(s.name)}" loading="lazy" onerror="this.onerror=null;this.src='${FALLBACK_IMG}'">
+      <div class="card-body">
+        <h3>${esc(s.name)}</h3>
+        <p class="desc">${esc(s.description)}</p>
+        <div class="svc-price">${fmtRub(s.price)} <small>${esc(s.price_note)}</small></div>
+        <button class="btn" onclick="openModal(${s.id})">Записаться</button>
+      </div>
+    </div>`).join('');
+}
+function openModal(id){
+  modalServiceId = id;
+  const s = db.services.find(x=>x.id===id);
+  document.getElementById('modalTitle').textContent = s.name;
+  document.getElementById('modalSub').textContent = fmtRub(s.price) + ' · ' + s.price_note;
+  document.getElementById('mName').value=''; document.getElementById('mPhone').value='';
+  document.getElementById('mNameErr').textContent=''; document.getElementById('mPhoneErr').textContent='';
+  document.getElementById('modalBack').classList.add('open');
+}
+function closeModal(){ document.getElementById('modalBack').classList.remove('open'); }
+document.getElementById('mPhone').addEventListener('input', e=>{ e.target.value = phoneMask(e.target.value); });
+function submitService(){
+  const name = document.getElementById('mName').value.trim();
+  const phone = document.getElementById('mPhone').value;
+  const digits = phone.replace(/\D/g,'');
+  let ok = true;
+  if(!NAME_RE.test(name)){ document.getElementById('mNameErr').textContent='Имя: только буквы'; ok=false; }
+  if(digits.length!==11){ document.getElementById('mPhoneErr').textContent='Формат: +7 (XXX) XXX-XX-XX'; ok=false; }
+  if(!ok) return;
+  const s = db.services.find(x=>x.id===modalServiceId);
+  db.service_requests.push({id:Date.now(), service_id:s.id, name, phone, created_at:new Date().toISOString()});
+  saveDB(db);
+  closeModal();
+  toast(`Заявка на «${s.name}» отправлена! Перезвоним в течение часа.`,'ok');
+  renderAdmin();
+}
+
+/* ================= ПАНЕЛЬ БАЗЫ ДАННЫХ ================= */
+function renderAdmin(){
+  const revenue = db.bookings.reduce((s,b)=>s+(Number(b.total_price)||0), 0);
+  document.getElementById('statCabins').textContent = db.cabins.length;
+  document.getElementById('statBookings').textContent = db.bookings.length;
+  document.getElementById('statRequests').textContent = db.service_requests.length;
+  document.getElementById('statRevenue').textContent = fmtRub(revenue);
+
+  const bt = document.getElementById('bookingsTable');
+  if(!db.bookings.length){
+    bt.innerHTML = '<tr><td class="empty">Записей нет — база пуста</td></tr>';
+  }else{
+    bt.innerHTML = '<thead><tr><th>ID</th><th>Домик</th><th>Гость</th><th>Телефон</th><th>Заезд</th><th>Выезд</th><th>Ночей</th><th>Сумма</th><th>Создано</th><th></th></tr></thead><tbody>' +
+      db.bookings.map(b=>{
+        const n = Math.round((new Date(b.check_out_date+'T00:00:00') - new Date(b.check_in_date+'T00:00:00'))/DAY);
+        const created = (b.created_at||'').replace('T',' ').slice(0,16);
+        return `<tr><td>${b.id}</td><td>${esc(cabinName(b.cabin_id))}</td><td>${esc(b.guest_name)}</td><td>${esc(b.guest_phone)}</td><td>${b.check_in_date}</td><td>${b.check_out_date}</td><td>${n}</td><td>${fmtRub(b.total_price)}</td><td>${created}</td><td><button class="del-btn" onclick="deleteBooking(${b.id})">Удалить</button></td></tr>`;
+      }).join('') + '</tbody>';
+  }
+
+  const rt = document.getElementById('requestsTable');
+  if(!db.service_requests.length){
+    rt.innerHTML = '<tr><td class="empty">Заявок пока нет</td></tr>';
+  }else{
+    rt.innerHTML = '<thead><tr><th>ID</th><th>Услуга</th><th>Имя</th><th>Телефон</th><th>Создана</th><th></th></tr></thead><tbody>' +
+      db.service_requests.map(r=>{
+        const s = db.services.find(x=>x.id===r.service_id);
+        const created = (r.created_at||'').replace('T',' ').slice(0,16);
+        return `<tr><td>${r.id}</td><td>${esc(s ? s.name : '—')}</td><td>${esc(r.name)}</td><td>${esc(r.phone)}</td><td>${created}</td><td><button class="del-btn" onclick="deleteRequest(${r.id})">Удалить</button></td></tr>`;
+      }).join('') + '</tbody>';
+  }
+}
+function deleteBooking(id){
+  if(!confirm('Удалить бронь №' + id + ' из базы данных?')) return;
+  db.bookings = db.bookings.filter(b=>b.id!==id);
+  saveDB(db);
+  renderAdmin(); renderCabins(); renderCalendar();
+  toast('Бронь №' + id + ' удалена из базы данных','ok');
+}
+function deleteRequest(id){
+  if(!confirm('Удалить заявку №' + id + ' из базы данных?')) return;
+  db.service_requests = db.service_requests.filter(r=>r.id!==id);
+  saveDB(db);
+  renderAdmin();
+  toast('Заявка №' + id + ' удалена из базы данных','ok');
+}
+function downloadFile(name, content, mime){
+  const blob = new Blob([content], {type: mime});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = name;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href), 1000);
+}
+function exportJSON(){
+  downloadFile('bars_kbr_db_' + new Date().toISOString().slice(0,10) + '.json',
+    JSON.stringify(db, null, 2), 'application/json');
+  toast('База данных выгружена в JSON-файл','ok');
+}
+function exportCSV(){
+  const rows = [['id','cabin','guest_name','guest_phone','check_in_date','check_out_date','nights','total_price','created_at']];
+  db.bookings.forEach(b=>{
+    const n = Math.round((new Date(b.check_out_date+'T00:00:00') - new Date(b.check_in_date+'T00:00:00'))/DAY);
+    rows.push([b.id, cabinName(b.cabin_id), b.guest_name, b.guest_phone, b.check_in_date, b.check_out_date, n, b.total_price, b.created_at||'']);
+  });
+  const csv = '\uFEFF' + rows.map(r=>r.map(v=>'"' + String(v).replace(/"/g,'""') + '"').join(';')).join('\r\n');
+  downloadFile('bars_kbr_bookings_' + new Date().toISOString().slice(0,10) + '.csv', csv, 'text/csv;charset=utf-8');
+  toast('Брони выгружены в CSV-файл (открывается в Excel)','ok');
+}
+function importJSON(input){
+  const file = input.files && input.files[0];
+  if(!file) return;
+  const reader = new FileReader();
+  reader.onload = ()=>{
+    try{
+      const data = JSON.parse(reader.result);
+      if(!data || !Array.isArray(data.bookings) || !Array.isArray(data.service_requests)){
+        throw new Error('bad structure');
+      }
+      if(!confirm('Заменить текущее содержимое базы данными из файла? В файле: броней — ' + data.bookings.length + ', заявок — ' + data.service_requests.length)){
+        input.value = '';
+        return;
+      }
+      db.bookings = data.bookings;
+      db.service_requests = data.service_requests;
+      if(Array.isArray(data.cabins) && data.cabins.length) db.cabins = data.cabins;
+      if(Array.isArray(data.services) && data.services.length) db.services = data.services;
+      saveDB(db);
+      renderAdmin(); renderCabins(); renderServices(); renderCalendar();
+      toast('База данных восстановлена из файла','ok');
+    }catch(e){
+      toast('Ошибка: файл не является корректной базой данных сайта','error');
+    }
+    input.value = '';
+  };
+  reader.readAsText(file, 'utf-8');
+}
+
+/* ================= INIT ================= */
+renderCabins();
+renderServices();
+renderCalendar();
+renderAdmin();
+loadWeather();
+</script>
+</body>
+</html>
